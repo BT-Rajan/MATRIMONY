@@ -7,9 +7,10 @@ const SANGAM = { to: '/about', ta: 'சங்கம்', en: 'Sangam' };
 const EVENTS_NAV = { to: '/events', ta: 'நிகழ்வுகள்', en: 'Events & Activities' };
 export const MS_NAV = { to: '/ms2026', hl: true, ta: 'மங்கல சந்திப்பு', en: 'Mangala Santhippu' };
 const MEMBERSHIP_NAV = { to: '/membership', ta: 'உறுப்பினர்', en: 'Membership' };
+const MEMBER_REG_NAV = { to: '/member-registration', ta: 'புதிய உறுப்பினர் பதிவு', en: 'New Member Registration' };
 const CONTACT = { to: '/contact', ta: 'தொடர்புக்கு', en: 'Contact Us' };
 
-export const NAV = [HOME, COMMUNITY, SANGAM, MEMBERSHIP_NAV, EVENTS_NAV, MS_NAV, CONTACT];
+export const NAV = [HOME, COMMUNITY, SANGAM, MEMBERSHIP_NAV, MEMBER_REG_NAV, EVENTS_NAV, MS_NAV, CONTACT];
 
 // Menu of the application page (apply.html)
 export const APPLY_NAV = [HOME, SANGAM, COMMUNITY, MEMBERSHIP_NAV, EVENTS_NAV, MS_NAV, CONTACT];
