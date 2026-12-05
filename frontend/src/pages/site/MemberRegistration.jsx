@@ -8,8 +8,8 @@ import { api, ApiError } from '../../api';
 const L = {
   title: { ta: 'புதிய உறுப்பினர் பதிவு', en: 'New member registration' },
   sub: { ta: 'விவரங்களை முழுமையாக நிரப்பவும்.', en: 'Please fill in all the details.' },
-  intro: { ta: '* குறியிட்ட விவரங்கள் அவசியம். இரண்டு கார்காத்தார் குறிப்பாளர்களின் கைபேசி எண்களைக் கொடுக்கவும்.', en: '* Required. Please give the mobile numbers of two Karkathar references.' },
-  refs: { ta: 'குறிப்பாளர்கள் (கார்காத்தார்)', en: 'References (Karkathar)' },
+  intro: { ta: '* குறியிட்ட விவரங்கள் அவசியம். இரண்டு கார்காத்தார் ரெபெரென்ஸ்களின் கைபேசி எண்களைக் கொடுக்கவும்.', en: '* Required. Please give the mobile numbers of two Karkathar references.' },
+  refs: { ta: 'ரெபெரென்ஸ்', en: 'References (Karkathar)' },
   personal: { ta: 'தனிப்பட்ட விவரங்கள்', en: 'Personal details' },
   address: { ta: 'முகவரி', en: 'Address' },
   submit: { ta: 'பதிவு செய்யவும்', en: 'Submit registration' },
@@ -35,16 +35,16 @@ const FIELDS = [
   { group: 'address', k: 'present_address', ta: 'தற்போதைய முகவரி', en: 'Present address', type: 'textarea', max: 500, req: 1, full: 1, auto: 'street-address' },
   { group: 'address', k: 'area', ta: 'பகுதி', en: 'Area', max: 120, req: 1 },
   { group: 'address', k: 'pin_code', ta: 'அஞ்சல் குறியீடு (PIN)', en: 'PIN code', max: 6, req: 1, numeric: 1, auto: 'postal-code' },
-  { group: 'refs', k: 'ref1_name', ta: 'குறிப்பாளர் 1 — பெயர்', en: 'Reference 1 — name', max: 120, req: 1 },
-  { group: 'refs', k: 'ref1_phone', ta: 'குறிப்பாளர் 1 — கைபேசி எண்', en: 'Reference 1 — mobile', type: 'tel', max: 20, req: 1 },
-  { group: 'refs', k: 'ref2_name', ta: 'குறிப்பாளர் 2 — பெயர்', en: 'Reference 2 — name', max: 120, req: 1 },
-  { group: 'refs', k: 'ref2_phone', ta: 'குறிப்பாளர் 2 — கைபேசி எண்', en: 'Reference 2 — mobile', type: 'tel', max: 20, req: 1 },
+  { group: 'refs', k: 'ref1_name', ta: 'ரெபெரென்ஸ் 1 — பெயர்', en: 'Reference 1 — name', max: 120, req: 1 },
+  { group: 'refs', k: 'ref1_phone', ta: 'ரெபெரென்ஸ் 1 — கைபேசி எண்', en: 'Reference 1 — mobile', type: 'tel', max: 20, req: 1 },
+  { group: 'refs', k: 'ref2_name', ta: 'ரெபெரென்ஸ் 2 — பெயர்', en: 'Reference 2 — name', max: 120, req: 1 },
+  { group: 'refs', k: 'ref2_phone', ta: 'ரெபெரென்ஸ் 2 — கைபேசி எண்', en: 'Reference 2 — mobile', type: 'tel', max: 20, req: 1 },
 ];
 
 const GROUPS = [
   { id: 'personal', ta: 'தனிப்பட்ட விவரங்கள்', en: 'Personal details' },
   { id: 'address', ta: 'முகவரி', en: 'Address' },
-  { id: 'refs', ta: 'குறிப்பாளர்கள் (கார்காத்தார்)', en: 'References (Karkathar)' },
+  { id: 'refs', ta: 'ரெபெரென்ஸ்', en: 'References (Karkathar)' },
 ];
 
 const EMPTY = Object.fromEntries(FIELDS.map((f) => [f.k, '']));
