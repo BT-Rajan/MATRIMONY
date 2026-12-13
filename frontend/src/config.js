@@ -7,6 +7,13 @@ export const SITE = {
   ],
 };
 
+// Event date ('DD-MM-YYYY') and time shown on the public pages (frontend constants; not read from the settings table).
+export const EVENT_DATE = '27-12-2026';
+export const EVENT_TIME = {
+  ta: 'காலை 9.00 மணி முதல் மதியம் 12.00 மணி வரை',
+  en: '9.00 am to 12.00 noon',
+};
+
 // Event venue shown on the public pages (frontend constant; not read from the settings table).
 export const EVENT_VENUE = {
   ta: 'ஸ்ரீ கணபதி ஹால், மஹாலக்ஷ்மி பெட்ரோல் பங்க் அருகில், 11, ராஜேந்திர பிரசாத் ரோடு, நேரு நகர், குரோம்பேட்டை',
