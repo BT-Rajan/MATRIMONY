@@ -7,6 +7,12 @@ export const SITE = {
   ],
 };
 
+// Event venue shown on the public pages (frontend constant; not read from the settings table).
+export const EVENT_VENUE = {
+  ta: 'ஸ்ரீ கணேஷ் மஹால், மஹாலக்ஷ்மி பெட்ரோல் பங்க் அருகில், 11, ராஜேந்திர பிரசாத் ரோடு, நேரு நகர், குரோம்பேட்டை',
+  en: 'Sri Ganesh Mahal, Near Mahalakshmi Petrol Bunk, 11, Rajendra Prasad Road, Nehru Nagar, Chrompet',
+};
+
 // Single source for the public address and social links (footer and Contact page).
 // Set `facebook` to the page URL (currently a '#' placeholder).
 export const CONTACT_INFO = {

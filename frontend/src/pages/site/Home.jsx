@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import SiteShell from '../../components/SiteShell';
 import HeroSlider from '../../components/HeroSlider';
+import NoticePopup from '../../components/NoticePopup';
 import { useI18n } from '../../i18n';
 import { useSettings } from '../../useSettings';
 import { useDevice } from '../../useDevice';
 import { fmtEventDate } from '../../date';
+import { EVENT_VENUE } from '../../config';
 import { MS_FEATURE, UI, WELFARE, tx } from '../../content/site';
 
 export default function Home() {
@@ -12,10 +14,11 @@ export default function Home() {
   const { settings } = useSettings();
   const device = useDevice();
   const s = settings || {};
-  const venue = (lang === 'en' ? s.venue_en : s.venue_ta) || '';
+  const venue = lang === 'en' ? EVENT_VENUE.en : EVENT_VENUE.ta;
 
   return (
     <SiteShell>
+      <NoticePopup />
       <HeroSlider />
 
       <div className="wrap">
