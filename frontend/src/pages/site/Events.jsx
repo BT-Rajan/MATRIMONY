@@ -4,7 +4,7 @@ import PageHero from '../../components/PageHero';
 import { useI18n } from '../../i18n';
 import { useSettings } from '../../useSettings';
 import { fmtEventDate } from '../../date';
-import { EVENT_VENUE } from '../../config';
+import { EVENT_DATE, EVENT_TIME, EVENT_VENUE } from '../../config';
 import { EVENTS, EVENT_SLIDES, PAST_EVENTS, tx } from '../../content/site';
 import HeroSlider from '../../components/HeroSlider';
 
@@ -33,7 +33,7 @@ export default function Events() {
           <h2 id="ev-upcoming" className="sec-title"><span className="sec-ico" aria-hidden="true">📅</span>{l('upcoming')}</h2>
           <div className="events-grid">
             <article className="event-card">
-              <div className="ev-date"><span>{fmtEventDate(s.event_date, lang) || t('date_tba')}</span></div>
+              <div className="ev-date"><span>{fmtEventDate(EVENT_DATE, lang)}<small>{EVENT_TIME[lang === 'en' ? 'en' : 'ta']}</small></span></div>
               <div className="ev-body">
                 <h3>{t('event')} – {t('edition')}</h3>
                 {venue && <p>{venue}</p>}

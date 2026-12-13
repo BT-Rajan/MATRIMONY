@@ -300,3 +300,4 @@ html[data-device="tablet"] .foot-msg { max-width: none; }
 .notice-box { background: #fff; border-top: 6px solid var(--accent); border-radius: var(--r); max-width: 460px; width: 100%; padding: 22px 22px 20px; box-shadow: 0 10px 40px rgba(0, 0, 0, .35); text-align: center; }
 .notice-box h2 { margin-bottom: .6em; }
 .notice-box p { margin: 0 0 .8em; }
+.ev-date small { display: block; font-weight: 600; font-size: .85rem; margin-top: 4px; opacity: .95; }

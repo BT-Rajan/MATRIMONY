@@ -6,7 +6,7 @@ import { useI18n } from '../../i18n';
 import { useSettings } from '../../useSettings';
 import { useDevice } from '../../useDevice';
 import { fmtEventDate } from '../../date';
-import { EVENT_VENUE } from '../../config';
+import { EVENT_DATE, EVENT_TIME, EVENT_VENUE } from '../../config';
 import { MS_FEATURE, UI, WELFARE, tx } from '../../content/site';
 
 export default function Home() {
@@ -36,7 +36,7 @@ export default function Home() {
           <h2 id="up">{tx(UI.upcoming, lang)}</h2>
           <article className="event-card">
             <div className="ev-date">
-              <span>{fmtEventDate(s.event_date, lang) || t('date_tba')}</span>
+              <span>{fmtEventDate(EVENT_DATE, lang)}<small>{EVENT_TIME[lang === 'en' ? 'en' : 'ta']}</small></span>
             </div>
             <div className="ev-body">
               <h3>{t('event')}</h3>
