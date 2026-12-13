@@ -4,6 +4,7 @@ import PageHero from '../../components/PageHero';
 import { useI18n } from '../../i18n';
 import { useSettings } from '../../useSettings';
 import { fmtEventDate } from '../../date';
+import { EVENT_VENUE } from '../../config';
 import { EVENTS, EVENT_SLIDES, PAST_EVENTS, tx } from '../../content/site';
 import HeroSlider from '../../components/HeroSlider';
 
@@ -21,7 +22,7 @@ export default function Events() {
   const { t, lang } = useI18n();
   const { settings } = useSettings();
   const s = settings || {};
-  const venue = (lang === 'en' ? s.venue_en : s.venue_ta) || '';
+  const venue = lang === 'en' ? EVENT_VENUE.en : EVENT_VENUE.ta;
   const l = (k) => tx(L[k], lang);
   return (
     <SiteShell>

@@ -5,6 +5,7 @@ import { useI18n } from '../i18n';
 import { SITE } from '../config';
 import { useSettings } from '../useSettings';
 import { fmtEventDate } from '../date';
+import { EVENT_VENUE } from '../config';
 
 // Mangala Santhippu 2026: event details and how to apply. The form itself is on /apply.html.
 export default function Ms2026() {
@@ -25,7 +26,7 @@ export default function Ms2026() {
           <section className="key-info" aria-label={t('event')}>
             <dl>
               <div><dt>{t('event_on')}</dt><dd>{fmtEventDate(s.event_date, lang) || t('date_tba')}</dd></div>
-              <div><dt>{t('where')}</dt><dd>{(lang === 'en' ? s.venue_en : s.venue_ta) || '—'}</dd></div>
+              <div><dt>{t('where')}</dt><dd>{lang === 'en' ? EVENT_VENUE.en : EVENT_VENUE.ta}</dd></div>
             </dl>
             <dl className="accent">
               <div><dt>{t('last_date_label')}</dt><dd>{t('last_date')}</dd></div>
