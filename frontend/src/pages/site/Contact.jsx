@@ -4,6 +4,7 @@ import { FacebookIcon, PhoneIcon, UsersIcon, RoleIcon } from '../../components/I
 import { useI18n } from '../../i18n';
 import { SITE, CONTACT_INFO } from '../../config';
 import { UI, tx } from '../../content/site';
+import NoticePopup from '../../components/NoticePopup';
 
 const L = {
   title: { ta: 'தொடர்புக்கு', en: 'Contact Us' },
@@ -17,6 +18,7 @@ export default function Contact() {
   const { t, lang } = useI18n();
   return (
     <SiteShell>
+      <NoticePopup />
       <PageHero title={tx(L.title, lang)} sub={`${t('brand')} – ${tx(L.sub, lang)}`}>
         <div className="hero-badges" aria-hidden="true">
           <span><PhoneIcon /></span><span><UsersIcon /></span><span><FacebookIcon /></span>

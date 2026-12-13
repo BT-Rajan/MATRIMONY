@@ -5,6 +5,7 @@ import { useI18n } from '../i18n';
 import { SITE } from '../config';
 import { useSettings } from '../useSettings';
 import { fmtEventDate } from '../date';
+import NoticePopup from '../components/NoticePopup';
 import { EVENT_DATE, EVENT_TIME, EVENT_VENUE } from '../config';
 
 // Mangala Santhippu 2026: event details and how to apply. The form itself is on /apply.html.
@@ -14,6 +15,7 @@ export default function Ms2026() {
   const s = settings || {};
   return (
     <SiteShell>
+      <NoticePopup />
       <PageHero title={t('event')} sub={`${t('edition')} · ${t('hero_tag')}`}>
         <div className="row">
           <Link to="/apply.html" className="btn accent">{t('apply_btn')} →</Link>

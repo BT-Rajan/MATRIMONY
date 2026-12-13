@@ -1,20 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 
-const KEY = 'verify_notice_seen';
-
-// One-time-per-visit notice on the home screen (Tamil text, English when the language is switched).
+// Notice shown every time Home, Mangala Santhippu or Contact is opened (Tamil text, English when the language is switched).
 export default function NoticePopup() {
   const { t } = useI18n();
-  const [open, setOpen] = useState(() => {
-    try { return sessionStorage.getItem(KEY) !== '1'; } catch { return true; }
-  });
+  const [open, setOpen] = useState(true);
   const btn = useRef(null);
 
-  const close = () => {
-    setOpen(false);
-    try { sessionStorage.setItem(KEY, '1'); } catch { /* storage unavailable */ }
-  };
+  const close = () => setOpen(false);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -22,6 +15,7 @@ export default function NoticePopup() {
     const onKey = (e) => { if (e.key === 'Escape') close(); };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   if (!open) return null;
