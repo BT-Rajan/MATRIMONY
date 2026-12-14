@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ALL_FIELDS, GROUPS, ageYears, maskDMY, validate } from '../fields';
 import { STRINGS } from '../strings';
+import { SITE } from '../config';
 
 function loadDraft(key, initial) {
   if (!key) return initial;
@@ -60,7 +61,12 @@ export default function ApplicationForm({ initial, lang, submitLabel, busyLabel,
       {GROUPS.map((g) => (
         <fieldset key={g.id}>
           <legend>{g[lang]}</legend>
-          {g.id === 'payment' && <p className="hint">{S.pay_note}</p>}
+          {g.id === 'payment' && (
+            <ul className="pay-note">
+              <li>{S.pay_bank} <strong>110265790593</strong>, IFSC: <strong>CNRB0016490</strong> {S.pay_gpay}</li>
+              <li>{S.pay_txn.replace('{fee}', SITE.fee)}</li>
+            </ul>
+          )}
           <div className="grid">
             {g.fields.map((f) => {
               const err = errs[f.k];
