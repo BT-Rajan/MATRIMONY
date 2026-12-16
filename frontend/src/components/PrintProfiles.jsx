@@ -1,14 +1,13 @@
-import { ALL_FIELDS, GENDERS, MARITAL_STATUS, fromRecord } from '../fields';
+import { ALL_FIELDS, fromRecord } from '../fields';
 
 // Name, date of birth and mobile are printed in bold.
 const BOLD = new Set(['full_name', 'dob', 'phone']);
-const OPTIONS = { gender: GENDERS, marital_status: MARITAL_STATUS };
+// Left off the printed profile (still kept in the form and admin views).
+const HIDDEN = new Set(['gender', 'marital_status', 'email', 'payment_ref', 'payment_date', 'payment_amount']);
+const PRINTED = ALL_FIELDS.filter((f) => !HIDDEN.has(f.k));
 
-function value(f, v) {
-  if (v === '' || v === null || v === undefined) return '—';
-  if (OPTIONS[f.k]) return OPTIONS[f.k].find((o) => o.v === v)?.ta ?? v;
-  if (f.k === 'payment_amount') return Number(v); // the label already says (ரூ.)
-  return v;
+function value(v) {
+  return v === '' || v === null || v === undefined ? '—' : v;
 }
 
 // Printed only while the dashboard print action runs (see styles.css @media print).
@@ -21,10 +20,10 @@ export default function PrintProfiles({ data }) {
           <section className="print-profile" key={rec.serial}>
             <h2>{rec.serial}</h2>
             <div className="print-rows">
-              {ALL_FIELDS.map((f) => (
+              {PRINTED.map((f) => (
                 <div className={BOLD.has(f.k) ? 'print-row b' : 'print-row'} key={f.k}>
                   <span>{f.ta}:</span>
-                  <span className="print-value">{value(f, v[f.k])}</span>
+                  <span className="print-value">{value(v[f.k])}</span>
                 </div>
               ))}
             </div>
