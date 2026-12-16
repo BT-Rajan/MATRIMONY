@@ -61,13 +61,22 @@ function h_stats(): void
     out(array_map('intval', $st->fetch()));
 }
 
+// Sort key: the name without leading initials ("K. Suresh" sorts as "Suresh").
+function print_sort_key(string $name): string
+{
+    $s = preg_replace('/^(?:[A-Za-z]\.\s*|[A-Za-z]\s+)+/', '', trim($name)) ?? '';
+    return mb_strtolower($s !== '' ? $s : $name);
+}
+
 // Read-only: every application's form fields, split by gender, sorted by name, with print serials (M-001 / F-001).
 function h_app_print(): void
 {
     require_user();
-    $st = db()->query('SELECT ' . implode(', ', APP_COLS) . ' FROM applications ORDER BY full_name, id');
+    $rows = db()->query('SELECT ' . implode(', ', APP_COLS) . ' FROM applications')->fetchAll();
+    usort($rows, fn($a, $b) => [print_sort_key($a['full_name']), $a['full_name']]
+        <=> [print_sort_key($b['full_name']), $b['full_name']]);
     $groups = ['male' => [], 'female' => []];
-    foreach ($st->fetchAll() as $r) {
+    foreach ($rows as $r) {
         $g = $r['gender'];
         $r['serial'] = ($g === 'male' ? 'M-' : 'F-') . sprintf('%03d', count($groups[$g]) + 1);
         $groups[$g][] = $r;

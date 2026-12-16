@@ -3,7 +3,7 @@ import { ALL_FIELDS, fromRecord } from '../fields';
 // Name, date of birth and mobile are printed in bold.
 const BOLD = new Set(['full_name', 'dob', 'phone']);
 // Left off the printed profile (still kept in the form and admin views).
-const HIDDEN = new Set(['gender', 'marital_status', 'email', 'payment_ref', 'payment_date', 'payment_amount', 'payment_bank']);
+const HIDDEN = new Set(['gender', 'marital_status', 'email', 'payment_ref', 'payment_date', 'payment_amount', 'payment_bank', 'monthly_income', 'father_occupation', 'mother_occupation']);
 const PRINTED = ALL_FIELDS.filter((f) => !HIDDEN.has(f.k));
 
 function value(v) {
