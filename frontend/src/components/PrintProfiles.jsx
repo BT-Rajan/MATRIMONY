@@ -6,8 +6,8 @@ const OPTIONS = { gender: GENDERS, marital_status: MARITAL_STATUS };
 
 function value(f, v) {
   if (v === '' || v === null || v === undefined) return '—';
-  if (OPTIONS[f.k]) return OPTIONS[f.k].find((o) => o.v === v)?.en ?? v;
-  if (f.k === 'payment_amount') return `Rs. ${Number(v)}`;
+  if (OPTIONS[f.k]) return OPTIONS[f.k].find((o) => o.v === v)?.ta ?? v;
+  if (f.k === 'payment_amount') return Number(v); // the label already says (ரூ.)
   return v;
 }
 
@@ -20,12 +20,14 @@ export default function PrintProfiles({ data }) {
         return (
           <section className="print-profile" key={rec.serial}>
             <h2>{rec.serial}</h2>
-            {ALL_FIELDS.map((f) => (
-              <div className={BOLD.has(f.k) ? 'print-row b' : 'print-row'} key={f.k}>
-                <span>{f.en}:</span>
-                <span className="print-value">{value(f, v[f.k])}</span>
-              </div>
-            ))}
+            <div className="print-rows">
+              {ALL_FIELDS.map((f) => (
+                <div className={BOLD.has(f.k) ? 'print-row b' : 'print-row'} key={f.k}>
+                  <span>{f.ta}:</span>
+                  <span className="print-value">{value(f, v[f.k])}</span>
+                </div>
+              ))}
+            </div>
           </section>
         );
       })}
