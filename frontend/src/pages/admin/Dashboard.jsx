@@ -3,16 +3,40 @@ import { Link } from 'react-router-dom';
 import { api } from '../../api';
 import { useI18n } from '../../i18n';
 import { useAuth } from '../../auth';
+import PrintProfiles from '../../components/PrintProfiles';
 
 export default function Dashboard() {
   const { t } = useI18n();
   const { user } = useAuth();
   const [s, setS] = useState(null);
   const [err, setErr] = useState('');
+  const [printData, setPrintData] = useState(null);
+  const [printErr, setPrintErr] = useState('');
+  const [printBusy, setPrintBusy] = useState(false);
 
   useEffect(() => {
     api.get('stats').then(setS).catch((e) => setErr(t('e_' + e.code)));
   }, [t]);
+
+  // The print sheet is mounted while the print dialog is open, then removed on afterprint.
+  useEffect(() => {
+    if (!printData) return undefined;
+    const done = () => { setPrintData(null); setPrintBusy(false); };
+    window.addEventListener('afterprint', done);
+    window.print();
+    return () => window.removeEventListener('afterprint', done);
+  }, [printData]);
+
+  async function printProfiles() {
+    setPrintErr('');
+    setPrintBusy(true);
+    try {
+      setPrintData(await api.get('applications/print'));
+    } catch (e) {
+      setPrintErr(t('e_' + e.code));
+      setPrintBusy(false);
+    }
+  }
 
   const cards = [
     ['d_total', 'total', '', 'plain'],
@@ -26,8 +50,13 @@ export default function Dashboard() {
 
   return (
     <>
-      <div className="page-head"><h1>{t('nav_dashboard')}</h1></div>
+      <div className="page-head">
+        <h1>{t('nav_dashboard')}</h1>
+        <button type="button" className="btn secondary small" onClick={printProfiles} disabled={printBusy}>{t('d_print')}</button>
+      </div>
       {err && <div className="alert bad" role="alert">{err}</div>}
+      {printErr && <div className="alert bad" role="alert">{printErr}</div>}
+      {printData && <PrintProfiles data={printData} />}
       {!s && !err && <p role="status">{t('loading')}</p>}
       {s && (
         <>

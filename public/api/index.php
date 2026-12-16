@@ -34,6 +34,7 @@ $routes = [
     ['GET',    '#^/settings$#',                   'h_settings_get'],
     ['PUT',    '#^/settings$#',                   'h_settings_update'],
     ['GET',    '#^/applications$#',               'h_app_list'],
+    ['GET',    '#^/applications/print$#',         'h_app_print'],
     ['GET',    '#^/applications/(\d+)$#',         'h_app_get'],
     ['PUT',    '#^/applications/(\d+)$#',         'h_app_update'],
     ['POST',   '#^/applications/(\d+)/decision$#', 'h_app_decide'],
