@@ -23,6 +23,7 @@ export default function NoticePopup() {
     <div className="notice-overlay" onClick={close}>
       <div className="notice-box" role="dialog" aria-modal="true" aria-labelledby="notice-ttl" onClick={(e) => e.stopPropagation()}>
         <h2 id="notice-ttl">{t('notice_title')}</h2>
+        <p className="notice-closed">{t('notice_closed')}</p>
         <p>{t('verify_notice_1')}</p>
         <p><strong>{t('verify_notice_2')}</strong></p>
         <button ref={btn} type="button" className="btn accent" onClick={close}>{t('ok')}</button>

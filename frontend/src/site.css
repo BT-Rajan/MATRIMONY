@@ -309,3 +309,4 @@ html[data-device="tablet"] .foot-msg { max-width: none; }
   .wrap:has(.ms-cols) { padding-inline: 6px; }
   .ms-cols .key-info dl { padding: 14px 14px; }
 }
+.notice-box .notice-closed { background: #fdecea; border: 1px solid var(--bad); border-radius: 8px; color: var(--bad); font-weight: 700; padding: 8px 10px; }
