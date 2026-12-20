@@ -33,7 +33,7 @@ export default function App() {
       <Route path="/membership" element={<Membership />} />
       <Route path="/member-registration" element={<MemberRegistration />} />
       <Route path="/contact" element={<Contact />} />
-      <Route path="/apply.html" element={<Apply />} />
+      <Route path="/apply.html" element={<Navigate to="/" replace />} />
       <Route path="/program.html" element={<Navigate to="/ms2026" replace />} />
       <Route path="/admin.html/login" element={<Login />} />
       <Route path="/admin.html" element={<AdminLayout />}>
