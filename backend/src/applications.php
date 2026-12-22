@@ -5,6 +5,7 @@ declare(strict_types=1);
 
 function h_apply(): void
 {
+    if (!APPLICATIONS_OPEN) fail(403, 'registration_closed');
     $in = body();
     if (!empty($in['website'])) fail(400, 'bad_request'); // honeypot
 

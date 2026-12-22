@@ -7,6 +7,9 @@ const SETTINGS_TEXT = [ // field => [max length, required]
 ];
 const QR_MAX_RAW_BYTES = 2 * 1024 * 1024; // 2MB original image, before base64 overhead
 
+// Mangala Santhippu applications. false = closed: POST /applications is refused on the server, not only hidden in the UI.
+const APPLICATIONS_OPEN = false;
+
 function settings_row(): array
 {
     $row = db()->query('SELECT event_date, venue_ta, venue_en, bank_holder, bank_name, bank_name_en, bank_account, bank_ifsc, qr_code, updated_at FROM site_settings WHERE id = 1')->fetch();
